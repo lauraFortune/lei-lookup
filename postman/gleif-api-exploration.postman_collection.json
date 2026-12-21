@@ -1,0 +1,276 @@
+{
+  "info": {
+    "_postman_id": "23700be8-e6d3-4af5-ad3e-c38427dc396e",
+    "name": "GLEIF API Exploration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "9247879",
+    "_collection_link": "https://go.postman.co/collection/9247879-23700be8-e6d3-4af5-ad3e-c38427dc396e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET All LEI Records",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lei-records",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lei-records"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET By LEI (META Ireland)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lei-records/:lei",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lei-records",
+            ":lei"
+          ],
+          "variable": [
+            {
+              "key": "lei",
+              "value": "635400IRYI5QC7GUYI75",
+              "description": "META Ireland LEI"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET By Name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lei-records?filter[entity.legalName]=ryanair",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lei-records"
+          ],
+          "query": [
+            {
+              "key": "filter[entity.legalName]",
+              "value": "ryanair"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET By Country",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lei-records?filter[entity.legalAddress.country]=IE",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lei-records"
+          ],
+          "query": [
+            {
+              "key": "filter[entity.legalAddress.country]",
+              "value": "IE"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET By Country & Creation Date",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lei-records?filter[entity.legalAddress.country]=IE&filter[entity.creationDate]=20250101..20251231",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lei-records"
+          ],
+          "query": [
+            {
+              "key": "filter[entity.legalAddress.country]",
+              "value": "IE"
+            },
+            {
+              "key": "filter[entity.creationDate]",
+              "value": "20250101..20251231"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET By Country & Initial Registration",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lei-records?filter[entity.legalAddress.country]=IE&filter[registration.initialRegistrationDate]=20250101..20260101",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lei-records"
+          ],
+          "query": [
+            {
+              "key": "filter[entity.legalAddress.country]",
+              "value": "IE"
+            },
+            {
+              "key": "filter[registration.initialRegistrationDate]",
+              "value": "20250101..20260101"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET By Country (Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lei-records?filter[entity.legalAddress.country]=IE&page[size]=200&page[number]=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lei-records"
+          ],
+          "query": [
+            {
+              "key": "filter[entity.legalAddress.country]",
+              "value": "IE"
+            },
+            {
+              "key": "page[size]",
+              "value": "200"
+            },
+            {
+              "key": "page[number]",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET By Country (Pagination Error)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lei-records?filter[entity.legalAddress.country]=IE&page[size]=200&page[number]=196",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lei-records"
+          ],
+          "query": [
+            {
+              "key": "filter[entity.legalAddress.country]",
+              "value": "IE"
+            },
+            {
+              "key": "page[size]",
+              "value": "200"
+            },
+            {
+              "key": "page[number]",
+              "value": "196"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET By Country (Cursor)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/lei-records?filter[entity.legalAddress.country]=IE&page[size]=200&page[cursor]=*",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "lei-records"
+          ],
+          "query": [
+            {
+              "key": "filter[entity.legalAddress.country]",
+              "value": "IE"
+            },
+            {
+              "key": "page[size]",
+              "value": "200"
+            },
+            {
+              "key": "page[cursor]",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.gleif.org/api/v1"
+    }
+  ]
+}
