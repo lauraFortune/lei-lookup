@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEI lookup</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>LEI lookup</h1>
+    <p>Search the global LEI database (GLEIF) by company name or 20-character LEI.</p>
+
+    <form id="search-form">
+      <label for="query">Company name or LEI</label>
+      <div class="search-row">
+        <input id="query" name="q" type="search" required minlength="2" maxlength="100" autocomplete="off">
+        <button type="submit">Search</button>
+      </div>
+    </form>
+
+    <!-- role="status" makes screen readers announce each new message -->
+    <p id="status" role="status"></p>
+
+    <div class="table-wrapper">
+      <table id="results" hidden>
+        <caption>Search results</caption>
+        <thead>
+          <tr>
+            <th scope="col">Legal Name</th>
+            <th scope="col">LEI ID</th>
+            <th scope="col">Country</th>
+            <th scope="col">Registration Status</th>
+            <th scope="col">Next Renewal Date</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
