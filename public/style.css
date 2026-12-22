@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: #1d1d1f;
+  background: #f5f5f7;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+p {
+  color: #6e6e73;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.search-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid #86868b;
+  border-radius: 999px;
+}
+
+input {
+  flex: 1;
+}
+
+button {
+  background: #0071e3;
+  border-color: #0071e3;
+  color: #fff;
+}
+
+/* Visible focus for keyboard users */
+:focus-visible {
+  outline: 3px solid #0071e3;
+  outline-offset: 2px;
+}
+
+/* Scrolls sideways on narrow screens */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 1rem 0;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e8e8ed;
+}
